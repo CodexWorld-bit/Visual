@@ -562,7 +562,7 @@ async function submitAuth() {
     return;
   }
 
-  const url = authMode === 'login' ? 'https://codex-server-pmk2about:sanitized' : 'https://codex-server-pmk2about:sanitized';
+  const url = authMode === 'login' ? "https://codex-server-pmk2.onrender.com/api/login" : "https://codex-server-pmk2.onrender.com/api/register";
   const body = { login, password };
 
   try {
@@ -578,7 +578,7 @@ async function submitAuth() {
     }
     if (authMode === 'register') {
       // После регистрации автоматически входим
-      const res2 = await fetch('https://codex-server-pmk2about:sanitized', {
+      const res2 = await fetch("https://codex-server-pmk2.onrender.com/api/login", {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ login, password })
