@@ -456,7 +456,7 @@ let config = { payment_phone: "+7 (927) 217-93-52 ( Сбер )", launcher_url: "
 // ===================== ЗАГРУЗКА КОНФИГА =====================
 async function loadConfig() {
   try {
-    const res = await fetch('https://codex-server-pmk2.onrender.comconfig');
+    const res = await fetch('https://codex-server-pmk2.onrender.com/api/config');
     if (res.ok) {
       config = await res.json();
     }
@@ -511,12 +511,12 @@ async function submitPayment() {
   btn.disabled = true;
   btn.textContent = 'Отправка...';
   try {
-    const res = await fetch('https://codex-server-pmk2.onrender.comcreate_order', {
+    const res = await fetch('https://codex-server-pmk2.onrender.com/api/create_order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         login: login,
-        tariff_name: currentTariff.name,
+        tariff_name: currentTariff.name || currentTariff.title || currentTariff.tariff_name || "Подписка",
         days: currentTariff.days,
         price: currentTariff.price
       })
